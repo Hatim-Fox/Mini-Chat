@@ -10,7 +10,7 @@ echo ==============================================
 echo Building Mini-Chat...
 echo This might take a few minutes because of pandas and sklearn...
 echo ==============================================
-pyinstaller --noconfirm --onedir --console --name "Mini-Chat" --add-data "dataset.csv;." "Mni_Chat.py"
+pyinstaller --noconfirm --onedir --console --name "Mini-Chat" --add-data "dataset.csv;." "main.py"
 
 echo.
 echo ==============================================

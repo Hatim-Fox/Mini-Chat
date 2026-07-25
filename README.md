@@ -34,7 +34,7 @@ pip install scikit-learn pandas
 
 2. Run the chatbot:
 ```bash
-python Mni_Chat.py
+python main.py
 ```
 
 3. Start chatting:

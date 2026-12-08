@@ -1,69 +1,59 @@
-# Mni-Chat
+# Mini-Chat
 
-A simple and intelligent chatbot that uses TF-IDF vectorization and cosine similarity to provide accurate answers based on a pre-trained dataset.
+<div align="center">
+
+![Version](https://img.shields.io/badge/version-1.2.0-6c63ff?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.8+-3776ab?style=for-the-badge&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-TF--IDF-06d6a0?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Cross--Platform-0078d4?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-a78bfa?style=for-the-badge)
+
+**Lightweight retrieval-based CLI chatbot powered by TF-IDF vectorization and cosine similarity.**
+
+</div>
+
+---
+
+## Overview
+
+Mini-Chat is a lightweight Python command-line chatbot that matches user questions against a CSV dataset using TF-IDF vectorization and cosine similarity, returning accurate answers when the similarity score meets the confidence threshold.
+
+---
 
 ## Features
 
-- **TF-IDF Vectorization**: Converts text questions into numerical representations
-- **Cosine Similarity**: Finds the most similar question in the dataset
-- **Threshold-based Filtering**: Avoids returning incorrect answers below a similarity threshold (0.2)
-- **Interactive CLI**: Easy-to-use command-line interface
+- **TF-IDF Vectorization:** Converts dataset questions and user queries into numerical feature vectors.
+- **Cosine Similarity Matching:** Ranks candidate answers by vector similarity.
+- **Threshold Filtering:** Ignores low-confidence matches below `0.2` to avoid irrelevant responses.
+- **Interactive CLI:** Simple terminal loop supporting custom `dataset.csv` datasets.
+
+---
 
 ## Requirements
 
-- Python 3.7+
-- scikit-learn
-- pandas
+- Python 3.8+
+- `scikit-learn`, `pandas`
 
-## Installation
+---
 
-1. Clone the repository:
-```bash
-git clone https://github.com/Hatim-Fox/Mni-Chat.git
-cd Mni-Chat
-```
+## Installation & Usage
 
-2. Install required dependencies:
-```bash
-pip install scikit-learn pandas
-```
+1. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Prepare `dataset.csv` with `question` and `answer` columns:
+   | question | answer |
+   | --- | --- |
+   | How are you? | I'm doing great, thank you! |
+   | What's your name? | I'm Mini-Chat, your assistant |
+3. Run the chatbot:
+   ```bash
+   python main.py
+   ```
 
-## Usage
-
-1. Prepare your dataset in `dataset.csv` with two columns: `question` and `answer`
-
-2. Run the chatbot:
-```bash
-python main.py
-```
-
-3. Start chatting:
-```
-Hello! Ask me anything you want (type exit to end the chat)
-Me: Your question here
-Bot: Answer based on the dataset
-```
-
-4. Type `exit` or `bye` to end the conversation
-
-## Dataset Format
-
-The `dataset.csv` file should have the following structure:
-
-| question | answer |
-|----------|--------|
-| How are you? | I'm doing great, thank you! |
-| What's your name? | I'm Mni-Chat, your assistant |
-
-## How It Works
-
-1. The chatbot loads questions and answers from `dataset.csv`
-2. All questions are converted to TF-IDF vectors
-3. When a user asks a question, it's converted to a TF-IDF vector
-4. Cosine similarity is calculated between the user's input and all dataset questions
-5. The answer with the highest similarity score is returned (if score ≥ 0.2)
-6. If no match is found, the chatbot prompts the user to rephrase their question
+---
 
 ## License
 
-This project is open source and available under the MIT License.
+This project is open source and available under the [MIT License](LICENSE).
